@@ -10,7 +10,8 @@ v_libass=0.17.1
 v_harfbuzz=7.2.0
 v_fribidi=1.0.12
 v_freetype=2-13-0
-v_mbedtls=3.4.0
+v_mbedtls=3.6.8
+sha256_mbedtls=bc54b818e87f49c0b3281dd85d24adaede0e63b4e822e3fbd49c005a38b9595b
 v_dav1d=1.5.4
 v_libxml2=2.10.3
 # mpv / FFmpeg / libplacebo versions and archive hashes live in mobile-sources.json.

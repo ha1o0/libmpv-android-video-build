@@ -6,8 +6,14 @@
 
 mkdir -p deps && cd deps
 
-# mbedtls
-[ ! -d mbedtls ] && git clone --depth 1 --branch v$v_mbedtls https://github.com/Mbed-TLS/mbedtls.git mbedtls
+# mbedtls (official release tarball includes generated files and framework/)
+if [ ! -d mbedtls ]; then
+	$WGET "https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-${v_mbedtls}/mbedtls-${v_mbedtls}.tar.bz2"
+	echo "${sha256_mbedtls}  mbedtls-${v_mbedtls}.tar.bz2" | sha256sum -c -
+	tar -xf "mbedtls-${v_mbedtls}.tar.bz2"
+	mv "mbedtls-${v_mbedtls}" mbedtls
+	rm "mbedtls-${v_mbedtls}.tar.bz2"
+fi
 
 # dav1d (official GitHub mirror; same upstream release tag)
 [ ! -d dav1d ] && git clone --depth 1 --branch $v_dav1d https://github.com/videolan/dav1d.git dav1d

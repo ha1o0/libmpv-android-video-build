@@ -54,6 +54,9 @@ loadarch () {
 	fi
 	export CXX=$cc_triple-clang++
 	export LDFLAGS="-Wl,-O1,--icf=safe -Wl,-z,max-page-size=16384"
+	if [ "$1" == "arm64" ]; then
+		export LDFLAGS="$LDFLAGS -Wl,--fix-cortex-a53-843419"
+	fi
 	export AR=llvm-ar
 	export RANLIB=llvm-ranlib
 }
